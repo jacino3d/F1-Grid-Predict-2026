@@ -11,11 +11,13 @@ export async function synchronize(store, batch, {dryRun = true, now = new Date()
   if (new Set(batch.drivers.map(d => d.id)).size !== batch.drivers.length || batch.drivers.some(d => !d.id)) throw new Error('Invalid driver roster');
   return store.transaction(async tx => {
     const previous = await tx.get(batch.seasonId) ?? {events: [], drivers: [], results: {}, logs: []};
+    if (['completed', 'archived'].includes(previous.status)) throw new Error('Historical season is read-only');
     const next = structuredClone(previous);
     const changes = [];
     for (const event of batch.events) {
       const index = next.events.findIndex(old => old.id === event.id);
       const old = next.events[index];
+      if (next.events.some(other => other.id !== event.id && other.externalId === event.externalId)) throw new Error('External identity already assigned');
       if (old?.externalId && old.externalId !== event.externalId) throw new Error('External identity conflict');
       if (old?.adminOverride) continue;
       if (JSON.stringify(old) !== JSON.stringify(event)) {

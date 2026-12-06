@@ -15,6 +15,9 @@ test('sync dry run, concurrent reruns, missing races and identity conflicts',asy
   await synchronize(store,{...batch,events:[]},{dryRun:false});assert.equal(store.data['2027'].events.length,1);
   await assert.rejects(synchronize(store,{...batch,events:[{...batch.events[0],externalId:'changed'}]},{dryRun:false}),/conflict/);
   assert.equal(store.data['2027'].events[0].externalId,'stable-a');
+  await assert.rejects(synchronize(store,{...batch,events:[{...batch.events[0],id:'different-id'}]},{dryRun:false}),/already assigned/);
+  const archived=memoryStore({'2027':{status:'archived',events:[],drivers:[],results:{},logs:[]}});
+  await assert.rejects(synchronize(archived,batch,{dryRun:false}),/read-only/);
 });
 test('HTTP retries and cache report health without erasing state',async()=>{
   let calls=0;const client=createHttpClient({pause:async()=>{},fetchImpl:async()=>{calls++;if(calls<2)throw new Error('outage');return {ok:true,json:async()=>({value:1})};}});
