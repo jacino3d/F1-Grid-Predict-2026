@@ -26,7 +26,8 @@ Status as of 2026-12-06. Work is confined to `feature/2027-upgrade`.
 ## D. Automated data
 
 - [x] Compare providers, official cross-checks, limits, and licensing.
-- [ ] Implement adapter, cache, validation, revision-safe sync, and logged retries against fixtures.
+- [x] Add a read-only Jolpica adapter and result-update planner with fixture tests.
+- [ ] Add HTTP caching, rate limiting, retries, logs, and persisted revision-safe sync in staging.
 - [ ] Activate scheduling only after credentials, staging, and provider policy are reviewed.
 
 ## E. Identity and security
