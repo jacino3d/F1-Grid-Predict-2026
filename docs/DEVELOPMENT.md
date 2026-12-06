@@ -1,5 +1,7 @@
 # Development and release gates
 
+This document records Milestone 2. The connected application, current tests, staging configuration and remaining gates are described in [MILESTONE3.md](MILESTONE3.md); its instructions supersede the prototype limitations below.
+
 ## Run locally
 
 Use Node 24 and Java 21. Run `npm ci`, `npm test`, then `npm run test:security`. On this Windows checkout the portable Java runtime is under `.tools/java`; set `JAVA_HOME` to that JDK and prepend its `bin` directory to `PATH`. The JDK and emulator cache are not committed. `npm run preview` serves the fixture dashboard at http://127.0.0.1:4173. Preview has no Firebase connection. Captures can be regenerated with `node review/capture.mjs` with Chrome installed and preview running.

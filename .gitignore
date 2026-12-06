@@ -2,6 +2,10 @@ node_modules/
 .tools/
 *-debug.log
 review/*.png
+dev/generated/
+.emulator-data/
+staging-dist/
+config/staging.local.json
 .env
 .env.*
 backups/

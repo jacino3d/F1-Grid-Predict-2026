@@ -1,0 +1,6 @@
+{
+  "projectId": "f1-grid-predict-staging-REPLACE",
+  "apiKey": "COPY_FROM_STAGING_WEB_APP",
+  "authDomain": "f1-grid-predict-staging-REPLACE.firebaseapp.com",
+  "appId": "COPY_FROM_STAGING_WEB_APP"
+}

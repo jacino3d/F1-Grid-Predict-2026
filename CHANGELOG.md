@@ -2,6 +2,15 @@
 
 ## Unreleased — feature/2027-upgrade
 
+### Milestone 3
+
+- Connected the dashboard to Firebase Auth/Firestore emulators with persistent predictions, event rosters, season membership, results, standings and explicit demo mode.
+- Added authenticated local administrative transactions, permanent event mappings, override protection, roster substitution review and append-only application audit records.
+- Added Jolpica event-specific ingestion and an emulator-only persistent worker; captured a real provider response without changing competition data.
+- Added adversarial browser/emulator workflow and typed int64/timestamp/vector backup/restore reconciliation.
+- Patched gRPC through a compatible override; reduced dependency findings from six high package entries to one. Remaining CLI/runtime advisories are documented.
+- Prepared an explicit staging bundle/configuration and instructions without deployment.
+
 - Added an isolated Firebase emulator configuration, deny-by-default rules, explicit Google allowlist adapter and authorization tests.
 - Added configurable season services, atomic in-memory synchronization execution, cache/retry/health logic, and development validation workflow.
 - Added a Portuguese responsive fixture dashboard with local prediction simulation, results, history, and synchronization dry run.

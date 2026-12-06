@@ -9,12 +9,12 @@ try {
   await env.withSecurityRulesDisabled(async context=>{
     const db=context.firestore();
     for(const uid of ['john-test','renan-test']) await setDoc(doc(db,'approvedUsers',uid),{playerId:uid,role:uid==='john-test'?'admin':'player'});
-    await setDoc(doc(db,'seasons','2027'),{status:'active'});
+    await setDoc(doc(db,'seasons','2027'),{status:'active',players:['john-test','renan-test']});
     await setDoc(doc(db,'seasons','2027','roster','eligible'),{driverIds:['a','b','c','d','e','f']});
     for(const [id,deadline,locked] of [['open',Date.now()+3600000,false],['past',Date.now()-3600000,false],['locked',Date.now()+3600000,true]])
-      await setDoc(doc(db,'seasons','2027','events',id),{status:'scheduled',deadlineUtc:Timestamp.fromMillis(deadline),locked});
+      await setDoc(doc(db,'seasons','2027','events',id),{status:'scheduled',deadlineUtc:Timestamp.fromMillis(deadline),locked,driverIds:['a','b','c','d','e','f']});
     for(const id of ['open','past','locked']) await setDoc(doc(db,'seasons','2027','events',id,'predictions','renan-test'),{picks:['a','b','c','d','e'],updatedAt:Timestamp.now()});
-    await setDoc(doc(db,'seasons','2026'),{status:'archived'});
+    await setDoc(doc(db,'seasons','2026'),{status:'archived',players:['john-test','renan-test']});
     await setDoc(doc(db,'seasons','2026','events','old'),{status:'scheduled',deadlineUtc:Timestamp.fromMillis(Date.now()+3600000),locked:false});
     await setDoc(doc(db,'seasons','2026','roster','eligible'),{driverIds:['a','b','c','d','e']});
   });

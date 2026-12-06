@@ -1,0 +1,4 @@
+{
+  "firestore": {"rules":"firestore.rules","indexes":"firestore.indexes.json"},
+  "hosting": {"public":"staging-dist","ignore":["**/.*"],"rewrites":[{"source":"**","destination":"/index.html"}]}
+}

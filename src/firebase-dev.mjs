@@ -11,6 +11,12 @@ export function connectDevelopmentFirebase(config = {projectId: 'demo-f1-grid-pr
   connectFirestoreEmulator(db, '127.0.0.1', 8080);
   return {auth, db};
 }
+export function connectApplicationFirebase() {
+  const config=globalThis.__F1_STAGING__;
+  if(!config)return connectDevelopmentFirebase();
+  if(!/^f1-grid-predict-staging-[a-z0-9-]+$/.test(config.projectId)||config.authDomain!==`${config.projectId}.firebaseapp.com`)throw new Error('Invalid isolated staging config');
+  const app=initializeApp(config);return {auth:getAuth(app),db:getFirestore(app)};
+}
 export async function loginApproved({auth, db}) {
   const {user} = await signInWithPopup(auth, new GoogleAuthProvider());
   const membership = await getDoc(doc(db, 'approvedUsers', user.uid));

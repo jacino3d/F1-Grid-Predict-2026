@@ -2,6 +2,20 @@
 
 Status as of 2026-12-06. Work is confined to `feature/2027-upgrade`.
 
+## Milestone 3 integration
+
+- [x] Firebase-backed application with isolated Auth, allowlist, per-season membership, event rosters, prediction persistence/privacy, results and history.
+- [x] Persistent Firestore administrative and synchronization transactions; stable event IDs and recalculated standings.
+- [x] Event snapshot/substitution handling, preserved predictions and explicit unresolved-policy flags.
+- [x] Privileged HTTP authorization and append-only audit boundary; independent IAM design review documented (actual cloud IAM remains inaccessible).
+- [x] Typed backup/restore inventory/hash/count/prediction/result/score reconciliation in the emulator.
+- [x] Three-player browser workflow, adversarial rule/query checks, revised classifications, idempotence, cancellation/postponement and synthetic archival.
+- [x] Live Jolpica response evidence and provider execution path; exact event-roster availability remains an explicit dependency.
+- [x] Dependency assessment and compatible gRPC remediation; remaining advisories block release review.
+- [x] Staging-only configuration and successful browser build using fake build-check settings; no deployment.
+
+See `MILESTONE3.md` for current commands, verification boundaries, staging steps and production blockers. Earlier milestone checklists below are historical snapshots.
+
 ## Continuation milestone
 
 - [x] Isolated emulator config and Firestore rules/indexes.

@@ -10,3 +10,5 @@
 - Update `CHANGELOG.md` and the roadmap checklist with each logical change.
 - Development defaults: John is admin; Google sign-in requires a UID allowlist; equal points share the championship. Never invent account UIDs.
 - Use project `demo-f1-grid-predict` for emulator tests. Never use the legacy production config in tests. New browser code must not receive privileged credentials.
+- `docs/MILESTONE3.md` is the current integration guide. Runtime/admin processes must fail closed unless both exact localhost emulators are configured. Synthetic login routes must never enter a staging deployment.
+- Run `npm test`, `npm run test:security` and `npm run test:e2e` after changes to persistence or authorization. Staging build commands prepare files only; deployment still requires approval.
