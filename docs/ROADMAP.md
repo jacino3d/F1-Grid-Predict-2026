@@ -2,6 +2,24 @@
 
 Status as of 2026-12-06. Work is confined to `feature/2027-upgrade`.
 
+## Milestone 4 staging hardening
+
+- [x] Verified source capability matrix, real historical OpenF1 responses and modular secondary corroboration/conflict records.
+- [x] Safe candidate-roster fallback with document-backed admin confirmation before prediction eligibility.
+- [x] Proposed season policy snapshots and regressions for substitutions before/after deadline, postponements before/after reveal, canceled/shortened races, amendments, outages and shared points.
+- [x] Staging request queue, transaction-time admin authorization, replay receipts, database lease and inert scheduled/manual WIF workflow.
+- [x] Static staging artifact exclusion checks and separate least-privilege/IAM setup instructions.
+- [x] UI quality pass and updated real-emulator browser captures.
+- [x] Production preservation/export/reconciliation/rollback preparation; production 2026 write guard.
+- [x] Compatible dependency remediation rechecked; remaining CLI advisory documented rather than forced across major versions.
+- [ ] Owner creates/provides isolated staging project, public configuration and verified Google UIDs.
+- [ ] Owner approves deployment and credential/IAM/WIF setup; real-account, real-IAM and free-quota validation then become possible.
+- [ ] Owner approves proposed 2027 policies and resolves residual tooling risk before production activation.
+- [ ] Default-branch workflow prerequisite and permitted WIF branch condition reviewed before any approved staging scheduling.
+- [ ] Production inventory/export/restore/reconciliation/final classification and separate migration/release/closure approvals.
+
+Current guides: `STAGING-WIZARD.md`, `CLOUD-ARCHITECTURE.md`, `MILESTONE4-SOURCES.md`, and `PRODUCTION-2026-RUNBOOK.md`. Earlier milestone sections below are historical progress snapshots.
+
 ## Milestone 3 integration
 
 - [x] Firebase-backed application with isolated Auth, allowlist, per-season membership, event rosters, prediction persistence/privacy, results and history.

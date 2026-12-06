@@ -1,0 +1,51 @@
+name: Isolated staging synchronization
+on:
+  workflow_dispatch:
+    inputs:
+      write:
+        description: Apply staging writes (requires separately approved environment setting)
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: f1-staging-synchronization
+  cancel-in-progress: false
+jobs:
+  synchronize:
+    if: vars.F1_STAGING_AUTOMATION == 'enabled'
+    environment: f1-staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      F1_ENV: staging
+      F1_PROJECT_ID: ${{ vars.F1_STAGING_PROJECT_ID }}
+      F1_STAGING_WRITES_APPROVED: ${{ vars.F1_STAGING_WRITES_APPROVED }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --omit=dev
+      - name: Validate isolated staging target before requesting credentials
+        run: node --input-type=module -e "import {validateCloudEnvironment} from './server/cloud.mjs'; console.log(validateCloudEnvironment());"
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.F1_STAGING_WIF_PROVIDER }}
+          service_account: ${{ vars.F1_STAGING_SERVICE_ACCOUNT }}
+          project_id: ${{ vars.F1_STAGING_PROJECT_ID }}
+      - name: Recover pending requests and synchronize active seasons
+        env:
+          REQUESTED_WRITE: ${{ inputs.write || (github.event_name == 'schedule' && vars.F1_STAGING_WRITES_APPROVED == 'true') }}
+        run: |
+          if [ "$REQUESTED_WRITE" = "true" ]; then
+            node scripts/cloud-sync.mjs --write
+          else
+            node scripts/cloud-sync.mjs
+          fi
+# Inert until the owner explicitly enables the isolated staging environment.
+# No production project, credentials, schedule or deployment is supported.

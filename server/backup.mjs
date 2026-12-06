@@ -8,7 +8,7 @@ export function encode(value) {
   if(value instanceof VectorValue)return {$type:'vector',items:value.toArray()};
   if(value instanceof Timestamp)return {$type:'timestamp',seconds:value.seconds,nanoseconds:value.nanoseconds};
   if(value instanceof GeoPoint)return {$type:'geopoint',latitude:value.latitude,longitude:value.longitude};
-  if(value instanceof DocumentReference)return {$type:'reference',path:value.path};
+  if(value instanceof DocumentReference)return {$type:'reference',path:value.path,projectId:value.firestore.projectId,databaseId:value.firestore.databaseId??'(default)'};
   if(Buffer.isBuffer(value)||value instanceof Uint8Array)return {$type:'bytes',base64:Buffer.from(value).toString('base64')};
   if(typeof value==='number'&&!Number.isFinite(value))return {$type:'number',value:String(value)};
   if(Array.isArray(value))return {$type:'array',items:value.map(encode)};
@@ -22,7 +22,7 @@ export function decode(value,db) {
     case 'vector':return FieldValue.vector(value.items);
     case 'timestamp':return new Timestamp(value.seconds,value.nanoseconds);
     case 'geopoint':return new GeoPoint(value.latitude,value.longitude);
-    case 'reference':return db.doc(value.path);
+    case 'reference':return !value.projectId||value.projectId===db.projectId&&value.databaseId===(db.databaseId??'(default)')?db.doc(value.path):new Firestore({projectId:value.projectId,databaseId:value.databaseId??'(default)'}).doc(value.path);
     case 'bytes':return Buffer.from(value.base64,'base64');
     case 'number':return Number(value.value);
     case 'array':return value.items.map(v=>decode(v,db));
@@ -35,8 +35,10 @@ export async function inventory(db) {
   const paths=[];async function walk(parent){for(const col of await parent.listCollections()){paths.push(col.path);for(const ref of await col.listDocuments())await walk(ref);}}
   await walk(db);return paths.sort();
 }
-export async function snapshot(db) {
-  if(process.env.FIRESTORE_EMULATOR_HOST!=='127.0.0.1:8080'||db.projectId!=='demo-f1-grid-predict')throw new Error('Backup is restricted to the local demo project');
+export async function snapshot(db,{authorizedReadOnlyProject=null}={}) {
+  const local=process.env.FIRESTORE_EMULATOR_HOST==='127.0.0.1:8080'&&db.projectId==='demo-f1-grid-predict';
+  const approvedExport=!process.env.FIRESTORE_EMULATOR_HOST&&!process.env.FIREBASE_AUTH_EMULATOR_HOST&&authorizedReadOnlyProject===db.projectId&&process.env.F1_READONLY_EXPORT_APPROVED===db.projectId;
+  if(!local&&!approvedExport)throw new Error('Backup requires local demo or explicit read-only export authorization');
   // A separate reader preserves Firestore int64 values without changing application math.
   const reader=new Firestore({projectId:db.projectId,useBigInt:true});
   // The emulator must be quiescent. Transaction reads share one snapshot;
@@ -48,10 +50,11 @@ export async function snapshot(db) {
   },{readOnly:true});
   await reader.terminate();
   if(!isDeepStrictEqual(collections,await inventory(db)))throw new Error('Inventory changed during backup; stop writers and retry');
-  return {version:1,projectId:'demo-f1-grid-predict',collections,counts:Object.fromEntries(collections.map(path=>[path,records.filter(d=>d.path.slice(0,d.path.lastIndexOf('/'))===path).length])),sha256:digest(records),records};
+  return {version:2,projectId:db.projectId,collections,counts:Object.fromEntries(collections.map(path=>[path,records.filter(d=>d.path.slice(0,d.path.lastIndexOf('/'))===path).length])),sha256:digest(records),records};
 }
-export async function restore(db,backup) {
-  if(backup.version!==1||backup.projectId!=='demo-f1-grid-predict'||digest(backup.records)!==backup.sha256)throw new Error('Backup integrity failure');
+export async function restore(db,backup,{expectedSourceProject='demo-f1-grid-predict'}={}) {
+  if(process.env.FIRESTORE_EMULATOR_HOST!=='127.0.0.1:8080'||db.projectId!=='demo-f1-grid-predict')throw new Error('Restore is restricted to the isolated local demo database');
+  if(![1,2].includes(backup.version)||backup.projectId!==expectedSourceProject||digest(backup.records)!==backup.sha256)throw new Error('Backup integrity failure');
   if((await snapshot(db)).records.length)throw new Error('Restore requires empty isolated database');
   for(const record of backup.records){if(!/^([^/]+\/[^/]+)(\/[^/]+\/[^/]+)*$/.test(record.path))throw new Error('Invalid path');decode(record.data,db);}
   for(let i=0;i<backup.records.length;i+=400){const batch=db.batch();for(const r of backup.records.slice(i,i+400))batch.create(db.doc(r.path),decode(r.data,db));await batch.commit();}

@@ -2,6 +2,17 @@
 
 ## Unreleased — feature/2027-upgrade
 
+### Milestone 4
+
+- Added document-backed roster/calendar/classification review and a closed-until-confirmed roster gate.
+- Added structured OpenF1 secondary verification with explicit mappings, attribution/conflict status and no automatic FIA-final claims.
+- Added season-specific proposed 2027 policy snapshots, frozen prediction eligibility, separate classification participants, and edge-case regression tests.
+- Prepared an inert staging-only WIF workflow, privileged admin request queue, replay receipts and overlapping-run lease; no cloud activation.
+- Split emulator authentication at build time and verified it/local server routes are absent from staging artifacts.
+- Polished mobile prediction selection, team accents, shared ranks, points/history displays, review forms and Portuguese error states.
+- Added 2026 read-only export preparation, v2 reference identity preservation, independent standings reconciliation and production/rollback runbook; no production access.
+- Rechecked the remaining development-only tar advisory: no compatible same-major upstream fix; runtime audit remains clean.
+
 ### Milestone 3
 
 - Connected the dashboard to Firebase Auth/Firestore emulators with persistent predictions, event rosters, season membership, results, standings and explicit demo mode.

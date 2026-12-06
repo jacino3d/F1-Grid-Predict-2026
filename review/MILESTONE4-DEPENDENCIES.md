@@ -1,0 +1,11 @@
+# Dependency hardening — 2026-12-06
+
+The current npm registry reports Firebase CLI `15.38.1` (already installed) with `tar:^7.5.21`. The latest published compatible tar 7.x is `7.5.24`, also installed. Current tar overall is `8.1.3`, a major change outside that CLI requirement. `npm audit fix` applied compatible resolution only and found no further compatible fix. No forced fix, blind major override or CLI downgrade was applied.
+
+The remaining high-severity package is **tar**, development-only via `firebase-tools → tar`. The advisory IDs and complete affected ranges are retained in `m4-audit-before.json` and `m4-audit-after.json`; the original package-by-package assessment is `DEPENDENCIES.md`. They include symlink/path escape, malformed archive framing and denial-of-service families. The published advisory remediation crosses the tar major boundary for this dependency chain. An npm suggestion that a fix exists is not evidence that replacing the CLI's dependency across a major version is compatible.
+
+Actual exposure: Firebase CLI can extract downloaded/tooling archives during development or deployment. The app and cloud sync worker do not accept or extract user archives, and the static staging bundle does not contain tar or Firebase CLI. Use only trusted official CLI inputs and review CLI updates before owner deployment. This reduces reachable application exposure but does not declare the development advisory harmless.
+
+After compatible checks: **15 development-tool package findings (14 moderate, one high)**. Runtime audit with Firebase and firebase-admin classified as runtime dependencies reports **zero findings**. The cloud workflow uses `npm ci --omit=dev`, excluding Firebase CLI/tar, Playwright and esbuild. Build verification independently rejects synthetic login routes/IDs, loopback admin routes and privileged server imports. No private key is embedded; Firebase public web configuration is intentionally in the client.
+
+The earlier compatible gRPC override remains in place and is exercised by emulator/transaction tests. Remaining moderate CLI transitive chains are recorded in the current raw audit and previous dependency-chain report. An upstream compatible CLI/tar fix or a separately reviewed major tooling change remains an owner release consideration, rather than a runtime exploit reproduced in this application.

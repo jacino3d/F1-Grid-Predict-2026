@@ -15,7 +15,7 @@ export async function providerBatch(year,getJson) {
     const roster=await getJson(`https://api.jolpi.ca/ergast/f1/${year}/${round}/drivers.json?limit=100`);
     const drivers=roster?.MRData?.DriverTable?.Drivers;
     if(!Array.isArray(drivers))throw new Error('Invalid provider roster');
-    if(drivers.length<5){unresolved.push({providerId,reason:'Event-specific roster not available; no inferred eligibility'});continue;}
+    if(drivers.length<5){unresolved.push({providerId,reason:'Event-specific roster not available; admin confirmation required'});events.push({providerId,name:race.name,track:race.circuitId,status:'scheduled',raceStartUtc:race.raceStartUtc,drivers:[]});continue;}
     events.push({providerId,name:race.name,track:race.circuitId,status:'scheduled',raceStartUtc:race.raceStartUtc,drivers:drivers.map(d=>({id:d.driverId,name:`${d.givenName} ${d.familyName}`,team:'Equipe não informada pelo endpoint'}))});
     if(Date.parse(race.raceStartUtc)<Date.now()) {
       const result=parseJolpicaResult(await getJson(`https://api.jolpi.ca/ergast/f1/${year}/${round}/results.json?limit=100`));
@@ -24,13 +24,13 @@ export async function providerBatch(year,getJson) {
   }
   return {events,results,unresolved,source:'jolpica-live'};
 }
-export async function synchronizeProvider(db,actor,seasonId,{dryRun=true,getJson=createHttpClient().getJson}={}) {
+export async function synchronizeProvider(db,actor,seasonId,{dryRun=true,serviceActor=false,getJson=createHttpClient().getJson}={}) {
   const ref=db.doc(`seasons/${seasonId}`),season=(await ref.get()).data();
   if(!season||season.synthetic||season.status!=='active')throw new Error('Provider ingestion requires a separate active non-synthetic staging season');
   try {
     const batch=await providerBatch(seasonId,getJson);
     if(dryRun)return {dryRun:true,...batch};
-    const outcome=await execute(db,actor,{action:'sync',seasonId,...batch});
+    const outcome=await execute(db,actor,{action:'sync',seasonId,...batch},{serviceActor});
     await ref.collection('syncLogs').add({status:'ok',at:new Date(),unresolved:batch.unresolved,source:'jolpica-live'});
     return outcome;
   }catch(error){

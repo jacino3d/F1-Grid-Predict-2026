@@ -6,6 +6,7 @@ dev/generated/
 .emulator-data/
 staging-dist/
 config/staging.local.json
+gha-creds-*.json
 .env
 .env.*
 backups/

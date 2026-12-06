@@ -10,5 +10,7 @@
 - Update `CHANGELOG.md` and the roadmap checklist with each logical change.
 - Development defaults: John is admin; Google sign-in requires a UID allowlist; equal points share the championship. Never invent account UIDs.
 - Use project `demo-f1-grid-predict` for emulator tests. Never use the legacy production config in tests. New browser code must not receive privileged credentials.
-- `docs/MILESTONE3.md` is the current integration guide. Runtime/admin processes must fail closed unless both exact localhost emulators are configured. Synthetic login routes must never enter a staging deployment.
+- `docs/STAGING-WIZARD.md` and `docs/CLOUD-ARCHITECTURE.md` are the current staging guides. Local runtime/admin processes require both exact localhost emulators. The separate cloud worker requires explicit isolated staging settings/ADC and rejects production. Synthetic login routes must never enter staging builds.
 - Run `npm test`, `npm run test:security` and `npm run test:e2e` after changes to persistence or authorization. Staging build commands prepare files only; deployment still requires approval.
+- Confirm a roster through documented evidence before opening real-event predictions. Keep prediction eligibility snapshots separate from actual classification participants after substitutions. Never transfer points automatically.
+- Proposed 2027 policy snapshots remain `productionApproved:false`; 2026 writes are disabled. Do not activate cloud variables, WIF/IAM, scheduling or deployment without approval. Backup tools may export only after explicit read-only authorization and may restore only to the local demo database.

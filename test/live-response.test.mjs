@@ -13,5 +13,5 @@ test('provider pipeline flags unavailable event rosters rather than granting inf
   // Recorded real calendar narrowed to one event; roster response is an explicitly synthetic empty fixture.
   const body=structuredClone(captured.body);body.MRData.RaceTable.Races=body.MRData.RaceTable.Races.slice(0,1);
   const batch=await providerBatch(2026,async url=>url.includes('drivers.json')?{MRData:{DriverTable:{Drivers:[]}}}:body);
-  assert.equal(batch.events.length,0);assert.equal(batch.unresolved.length,1);assert.equal(batch.results.length,0);
+  assert.equal(batch.events.length,1);assert.equal(batch.events[0].drivers.length,0);assert.equal(batch.unresolved.length,1);assert.equal(batch.results.length,0);
 });

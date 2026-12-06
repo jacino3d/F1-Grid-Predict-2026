@@ -5,7 +5,8 @@ import {build} from 'esbuild';
 import {auth,db,requireAdmin} from '../server/firebase.mjs';
 import {execute} from '../server/operations.mjs';
 import {synchronizeProvider} from '../server/provider-sync.mjs';
-await build({entryPoints:['dev/entry.mjs'],bundle:true,format:'esm',outfile:'dev/generated/app.js',sourcemap:true});
+import {recordSecondaryVerification} from '../server/secondary.mjs';
+await build({entryPoints:['dev/entry.mjs'],bundle:true,format:'esm',outfile:'dev/generated/app.js',sourcemap:true,define:{__F1_EMULATOR__:'true'}});
 const root = resolve('.');
 http.createServer(async (req,res) => {
   if(req.url.startsWith('/api/')) {
@@ -21,6 +22,7 @@ http.createServer(async (req,res) => {
       const actor=await requireAdmin((req.headers.authorization??'').replace(/^Bearer /,''));
       if(req.url!=='/api/admin')throw new Error('Unknown endpoint');
       if(input.action==='provider-sync'){res.end(JSON.stringify(await synchronizeProvider(db,actor,input.seasonId,{dryRun:input.dryRun!==false})));return;}
+      if(input.action==='verify-source'){res.end(JSON.stringify(await recordSecondaryVerification(db,actor,input.seasonId,input)));return;}
       res.end(JSON.stringify(await execute(db,actor,input)));
     }catch(error){res.writeHead(403);res.end(JSON.stringify({error:error.message}));}
     return;
