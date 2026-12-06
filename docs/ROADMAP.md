@@ -2,6 +2,22 @@
 
 Status as of 2026-12-06. Work is confined to `feature/2027-upgrade`.
 
+## Continuation milestone
+
+- [x] Isolated emulator config and Firestore rules/indexes.
+- [x] Emulator authorization tests and representative legacy restore drill.
+- [x] Google allowlist adapter; no real user mappings guessed.
+- [x] Season defaults and shared-championship summary.
+- [x] Atomic in-memory sync executor, retry/cache/health, conflict detection and dry run.
+- [x] Manual/development-only GitHub validation workflow.
+- [x] Local Portuguese dashboard, synthetic dataset, desktop/mobile captures and browser smoke checks.
+- [ ] Bundle and connect the dashboard to Firebase Auth and season services end to end.
+- [ ] Persistent Firestore sync transactions and complete roster/substitution adapter.
+- [ ] Type-preserving production backup and full historical reconciliation.
+- [ ] Audited privileged admin corrections and actual official classification verification.
+
+Exact owner setup and remaining integration work are recorded in `DEVELOPMENT.md`. Development defaults in the continuation brief supersede the earlier unanswered product questions; real UID mapping and production verification remain pending.
+
 ## A. Audit and baseline
 
 - [x] Inspect repository and all five commits.

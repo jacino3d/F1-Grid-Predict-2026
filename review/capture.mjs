@@ -1,0 +1,14 @@
+import {chromium} from '@playwright/test';
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:1000}});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:4173');await page.waitForSelector('#timer');await page.screenshot({path:'review/desktop.png',fullPage:true});
+await page.getByRole('button',{name:'Meus palpites',exact:true}).click();
+for(let i=0;i<5;i++)await page.locator('#pick'+i).selectOption('test-'+i);
+await page.getByRole('button',{name:'Salvar simulação',exact:true}).click();
+if(!await page.getByRole('status').textContent().then(t=>t.includes('salva')))throw new Error('Save failed');
+await page.setViewportSize({width:390,height:844});await page.screenshot({path:'review/mobile-predictions.png',fullPage:true});
+await page.getByRole('button',{name:'Visão geral',exact:true}).click();await page.screenshot({path:'review/mobile.png',fullPage:true});
+if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw new Error('Horizontal overflow');
+await page.locator('#season').selectOption('2026');if(await page.locator('#content button').count())throw new Error('History is editable');
+console.log(JSON.stringify({errors,screenshots:3,save:true,historyReadOnly:true}));await browser.close();

@@ -8,3 +8,5 @@
 - Use Brazilian Portuguese for user-facing text. Keep domain logic independent of Firebase and test it with `npm test`.
 - Do not add scheduled jobs, paid services, production rules, migrations, or season closure without the approvals specified in `docs/ROADMAP.md`.
 - Update `CHANGELOG.md` and the roadmap checklist with each logical change.
+- Development defaults: John is admin; Google sign-in requires a UID allowlist; equal points share the championship. Never invent account UIDs.
+- Use project `demo-f1-grid-predict` for emulator tests. Never use the legacy production config in tests. New browser code must not receive privileged credentials.

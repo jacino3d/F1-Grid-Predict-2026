@@ -1,0 +1,88 @@
+{
+  "label": "DADOS SINTÉTICOS — NÃO REPRESENTAM A F1",
+  "drivers": [
+    {
+      "id": "test-0",
+      "name": "Aurora Teste",
+      "team": "Escuderia Rubra",
+      "color": "#e45959"
+    },
+    {
+      "id": "test-1",
+      "name": "Bruno Teste",
+      "team": "Equipe Azul",
+      "color": "#639bff"
+    },
+    {
+      "id": "test-2",
+      "name": "Caio Teste",
+      "team": "Equipe Verde",
+      "color": "#50c8a1"
+    },
+    {
+      "id": "test-3",
+      "name": "Diego Teste",
+      "team": "Equipe Âmbar",
+      "color": "#e6b25c"
+    },
+    {
+      "id": "test-4",
+      "name": "Eduardo Teste",
+      "team": "Escuderia Rubra",
+      "color": "#e45959"
+    },
+    {
+      "id": "test-5",
+      "name": "Felipe Teste",
+      "team": "Equipe Azul",
+      "color": "#639bff"
+    },
+    {
+      "id": "test-6",
+      "name": "Gustavo Teste",
+      "team": "Equipe Verde",
+      "color": "#50c8a1"
+    },
+    {
+      "id": "test-7",
+      "name": "Hugo Teste",
+      "team": "Equipe Âmbar",
+      "color": "#e6b25c"
+    }
+  ],
+  "seasons": [
+    {
+      "id": "2027",
+      "status": "active",
+      "name": "Temporada de testes 2027",
+      "events": [
+        {
+          "id": "test-2027-a",
+          "name": "Grande Prêmio de Desenvolvimento",
+          "track": "Circuito de testes · 5,2 km",
+          "raceStartUtc": "2027-03-14T15:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "2026",
+      "status": "archived",
+      "name": "Histórico demonstrativo 2026",
+      "events": []
+    }
+  ],
+  "standings": [
+    {
+      "player": "John",
+      "points": 42
+    },
+    {
+      "player": "Renan",
+      "points": 37
+    },
+    {
+      "player": "Ronaldo",
+      "points": 31
+    }
+  ]
+}
