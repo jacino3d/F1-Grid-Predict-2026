@@ -40,7 +40,7 @@ export function calculateStandings({players, events, predictions, results, rules
 // A tie is explicitly unresolved until a season has an approved tie breaker.
 export function analyzeChampionship({standings, events, results, rules = LEGACY_2026_RULES}) {
   const remaining = events.filter(event => event.status !== 'canceled' &&
-    !['final', 'amended'].includes(results[event.id]?.status)).length;
+    !['final', 'amended', 'canceled'].includes(results[event.id]?.status)).length;
   const perEvent = rules.pointsByPosition.reduce((sum, points) => sum + points, 0);
   const leaderPoints = Math.max(0, ...standings.map(row => row.points));
   const rows = standings.map(row => {
