@@ -33,10 +33,13 @@ test('championship distinguishes an outright clinch from a possible tie', () => 
   const results = {};
   let state = analyzeChampionship({standings: [{playerId: 'john', points: 50}, {playerId: 'renan', points: 24}], events, results});
   assert.equal(state.clinchedOutright, false);
-  assert.equal(state.rows[1].tiePossible, true);
+  assert.equal(state.rows[1].tieAtCurrentLeaderBound, true);
   state = analyzeChampionship({standings: [{playerId: 'john', points: 51}, {playerId: 'renan', points: 24}], events, results});
   assert.equal(state.clinchedOutright, true);
   assert.equal(state.rows[1].eliminatedFromOutrightWin, true);
+  const tiedFinal = analyzeChampionship({standings: [{playerId: 'john', points: 50}, {playerId: 'renan', points: 50}], events: [], results: {}});
+  assert.equal(tiedFinal.clinchedOutright, false);
+  assert.equal(tiedFinal.rows[0].canWinOutright, false);
 });
 
 test('calendar disappearance is flagged for review, never canceled', () => {

@@ -45,11 +45,12 @@ export function analyzeChampionship({standings, events, results, rules = LEGACY_
   const leaderPoints = Math.max(0, ...standings.map(row => row.points));
   const rows = standings.map(row => {
     const maximum = row.points + remaining * perEvent;
+    const highestOtherPoints = Math.max(-Infinity, ...standings.filter(other => other.playerId !== row.playerId).map(other => other.points));
     return {
       ...row, maximum, remaining,
-      canWinOutright: maximum > leaderPoints || row.points === leaderPoints,
-      tiePossible: maximum === leaderPoints,
-      eliminatedFromOutrightWin: maximum < leaderPoints
+      canWinOutright: maximum > highestOtherPoints,
+      tieAtCurrentLeaderBound: maximum === leaderPoints,
+      eliminatedFromOutrightWin: maximum <= highestOtherPoints
     };
   });
   const clinchedOutright = rows.length > 0 && rows.filter(row => row.points === leaderPoints).length === 1 &&
