@@ -205,7 +205,7 @@
     <!-- RESULTADOS -->
     <div class="tab-content" id="tab-content-resultados">
       <div class="section-title">Resultados</div>
-      <div class="section-sub">RESULTADO OFICIAL E PALPITES</div>
+      <div class="section-sub">RESULTADOS REGISTRADOS E PALPITES</div>
       <div class="race-selector">
         <label>Corrida</label>
         <select id="resultsRaceSelect" onchange="onResultsRaceChange()"></select>
@@ -239,7 +239,7 @@
 <!-- FIREBASE -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc, collection, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, doc, setDoc, collection, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 // ═══════════════ FIREBASE CONFIG ═══════════════
 const firebaseConfig = {
@@ -394,28 +394,6 @@ function showTab(name) {
 window.showTab = showTab;
 
 // ═══════════════ FIRESTORE OPS ══════════════════
-async function seedFirestore() {
-  // Only seed if no data exists yet
-  const snap = await getDoc(doc(db, 'meta', 'seeded'));
-  if (snap.exists()) return;
-
-  const batch = [];
-  for (const [raceId, players] of Object.entries(SEED_PREDICTIONS)) {
-    for (const [player, picks] of Object.entries(players)) {
-      batch.push(setDoc(doc(db, 'predictions', `${raceId}_${player}`), {
-        raceId: parseInt(raceId), player, picks, updatedAt: Date.now()
-      }));
-    }
-  }
-  for (const [raceId, result] of Object.entries(SEED_RESULTS)) {
-    batch.push(setDoc(doc(db, 'results', String(raceId)), {
-      raceId: parseInt(raceId), result, updatedAt: Date.now()
-    }));
-  }
-  batch.push(setDoc(doc(db, 'meta', 'seeded'), { at: Date.now() }));
-  await Promise.all(batch);
-}
-
 async function loadAll() {
   // Load predictions
   const predSnap = await getDocs(collection(db, 'predictions'));
@@ -468,7 +446,6 @@ function subscribeToData() {
 
 // ═══════════════ LOGIN ══════════════════════════
 async function init() {
-  await seedFirestore();
   await loadAll();
   renderLoginScreen();
 }
@@ -671,7 +648,7 @@ function onResultsRaceChange() {
   }
 
   const officialCard = `<div class="result-card">
-    <div class="result-card-title">🏁 Top 5 Oficial</div>
+    <div class="result-card-title">🏁 Top 5 registrado</div>
     <div class="result-list">${result.map((driver, i) => `
       <div class="result-item">
         <div class="result-pos ${POS_CLASSES[i]}">${POS_LABELS[i]}</div>
